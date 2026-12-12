@@ -1,0 +1,199 @@
+/* Сетка рабочей области: шапка / проводник + редактор / панель / строка задания */
+
+.titlebar {
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px 0 12px;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+}
+
+.titlebar-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: var(--fs-sm);
+    min-width: 0;
+}
+
+.app-name {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.crumb-sep { color: var(--text-dim); }
+.crumb { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumb-mode { color: var(--text-muted); text-transform: lowercase; }
+
+.titlebar-right { display: flex; align-items: center; gap: 6px; }
+
+.workbench {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 258px;
+    flex-shrink: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.sidebar-head {
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-head--sub {
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+}
+
+.file-list {
+    flex: 1;
+    min-height: 96px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 4px 0;
+}
+
+.run-state {
+    flex-shrink: 0;
+    padding: 8px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.state-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: var(--fs-sm);
+    color: var(--text-dim);
+}
+.state-row span:last-child { color: var(--text); font-family: var(--mono); font-size: 10.5px; }
+
+.resizer-x {
+    width: 4px;
+    flex-shrink: 0;
+    cursor: col-resize;
+    background: transparent;
+}
+.resizer-x:hover, .resizer-x.active { background: var(--accent-dim); }
+
+.resizer-y {
+    height: 4px;
+    flex-shrink: 0;
+    cursor: row-resize;
+    background: var(--bg);
+}
+.resizer-y:hover, .resizer-y.active { background: var(--accent-dim); }
+
+.editor-area {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.tabstrip {
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.editor {
+    flex: 1;
+    min-height: 0;
+    scroll-behavior: smooth;
+    scroll-padding-top: 28px;
+    overflow: auto;
+    overflow-x: hidden;
+    background: var(--bg);
+    padding: 6px 0 18px;
+}
+
+.panel {
+    height: clamp(190px, 36vh, 330px);
+    min-height: 74px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.panel-tabs {
+    height: 32px;
+    padding-top: 1px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-tools {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-right: 2px;
+}
+
+.panel-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.promptbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--bg-elevated);
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 860px) {
+    .sidebar { width: 190px; }
+    .panel { height: 160px; }
+    .titlebar-right .tb-btn { display: none; }
+    .titlebar-right .tb-btn:last-child { display: inline-flex; }
+}

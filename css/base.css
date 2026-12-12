@@ -1,0 +1,128 @@
+/* Тема: минимализм в духе Harvey — тёплая бумага, чёрные чернила, тонкие линии, крупные скругления */
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/inter-cyrillic-400.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/inter-latin-400.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/inter-cyrillic-500.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/inter-latin-500.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    --paper: #f6f4ef;
+    --surface: #fbfaf7;
+    --surface-raised: #ffffff;
+    --surface-sunken: #efebe2;
+
+    --line: #e6e1d7;
+    --line-strong: #d6cfc2;
+
+    --ink: #171610;
+    --ink-2: #57524a;
+    --ink-3: #8b857b;
+
+    --accent: #1b1a15;
+    --accent-ink: #fbfaf7;
+    --accent-soft: #efe9db;
+
+    --danger: #a4312b;
+
+    --r-lg: 16px;
+    --r: 10px;
+    --r-sm: 7px;
+
+    --fs: 13.5px;
+    --fs-sm: 12px;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --serif: 'Iowan Old Style', 'Charter', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Consolas, monospace;
+
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --dur: 0.18s;
+
+    /* совместимость со старыми именами в layout.css */
+    --bg: var(--paper);
+    --bg-panel: var(--surface);
+    --bg-elevated: var(--paper);
+    --border: var(--line);
+    --text: var(--ink);
+    --text-muted: var(--ink-2);
+    --text-dim: var(--ink-3);
+    --accent-dim: var(--line-strong);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--sans);
+    letter-spacing: 0.006em;
+}
+
+html, body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: var(--fs);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    display: flex;
+    flex-direction: column;
+}
+
+::selection { background: #e7dfcc; color: var(--ink); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: #d9d2c5;
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: #c4bbaa; background-clip: content-box; }
+
+.empty-note {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    padding: 16px;
+    line-height: 1.6;
+}
+
+.counter { font-size: 11px; color: var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}

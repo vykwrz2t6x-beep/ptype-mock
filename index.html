@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PTYPE — проверка договоров</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <div id="drop-overlay"><div class="drop-box">Отпустите файл: PDF, DOCX, TXT</div></div>
+
+    <div class="titlebar">
+        <div class="titlebar-left">
+            <span class="app-name">PTYPE</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb" id="crumb-file">договор не открыт</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb crumb-mode" id="crumb-mode">всё на этом компьютере</span>
+        </div>
+        <div class="titlebar-right">
+            <button class="tb-btn" onclick="selectAllFiles()">Выбрать все</button>
+            <label class="tb-btn" title="Открыть документ">
+                Открыть файл
+                <input type="file" id="universal-file-input" accept=".pdf,.txt,.docx" onchange="handleUniversalFileOpen(event)">
+            </label>
+        </div>
+    </div>
+
+    <div class="workbench">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-head">
+                <span>Проводник</span>
+                <span class="counter" id="files-counter">0</span>
+            </div>
+            <div class="file-list" id="file-list-items">
+                <div class="empty-note">Файлы не загружены</div>
+            </div>
+            <div class="sidebar-head sidebar-head--sub"><span>Состояние</span></div>
+            <div class="run-state">
+                <div class="state-row"><span>режим</span><span id="state-mode">на компьютере</span></div>
+                <div class="state-row"><span>выбрано</span><span id="state-selected">0</span></div>
+                <div class="state-row"><span>замечаний</span><span id="state-findings">0</span></div>
+                <div class="state-row"><span>уходит в сеть</span><span id="state-egress">ничего</span></div>
+            </div>
+        </aside>
+
+        <div class="resizer-x" id="resizer-left"></div>
+
+        <section class="editor-area">
+
+            <div class="verdict-bar">
+                <div class="verdict-text" id="verdict-text">Проверка не запускалась</div>
+                <div class="verdict-nav">
+                    <span class="verdict-count" id="verdict-count"></span>
+                    <button class="nav-arrow" id="nav-prev" onclick="navigate(-1)" title="Предыдущее замечание (k)">‹</button>
+                    <button class="nav-arrow" id="nav-next" onclick="navigate(1)" title="Следующее замечание (j)">›</button>
+                </div>
+            </div>
+
+            <div class="tabstrip" id="tabstrip">
+                <div class="tab tab--empty">Нет открытых документов</div>
+            </div>
+
+            <div class="anon-banner" id="anon-banner" style="display:none;">
+                Текст обезличен на этом компьютере — в облако уходят только метки.
+                <button class="anon-link" onclick="openAnonModal()">посмотреть, что уйдёт</button>
+            </div>
+
+            <div class="editor" id="doc-viewer">
+                <div class="editor-empty">Откройте документ (PDF, DOCX, TXT), чтобы начать проверку</div>
+            </div>
+        </section>
+    </div>
+
+    <div class="resizer-y" id="resizer-panel"></div>
+
+    <section class="panel" id="bottom-panel">
+        <div class="panel-tabs">
+            <button class="panel-tab active" id="ptab-findings" onclick="setPanelTab('findings')">
+                Замечания <span class="counter" id="findings-count">0</span>
+            </button>
+            <button class="panel-tab" id="ptab-checklist" onclick="setPanelTab('checklist')">Регламент</button>
+            <div class="panel-tools">
+                <input type="text" id="filter-text-input" class="panel-search" placeholder="поиск по замечаниям" oninput="applyFindingsFilter()">
+                <select id="filter-doc-select" class="panel-select" onchange="applyFindingsFilter()">
+                    <option value="all">все документы</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="panel-body" id="panel-findings">
+            <aside class="issues-col">
+                <div class="empty-note" id="findings-empty">Нажмите «Проверить договор», чтобы получить замечания</div>
+                <div class="findings-list" id="findings-list"></div>
+            </aside>
+
+            <div class="detail-col">
+                <div class="empty-note" id="detail-empty">Выберите замечание — покажу, что не так и что делать</div>
+                <div class="detail-card" id="detail-card" style="display:none;"></div>
+            </div>
+        </div>
+
+        <div class="panel-body" id="panel-checklist" style="display:none;">
+            <div class="empty-note" id="checklist-empty">Чек-лист появится после проверки</div>
+            <div class="checklist" id="checklist"></div>
+        </div>
+    </section>
+
+    <footer class="promptbar">
+        <div class="mode-switch" role="group" aria-label="Режим обработки">
+            <button class="mode-btn active" id="mode-local" onclick="setMode('local')">Всё на этом компьютере</button>
+            <button class="mode-btn" id="mode-cloud" onclick="setMode('cloud')">Обезличенная копия в облако</button>
+        </div>
+        <textarea id="prompt-input" rows="1" placeholder="Что проверить: например, проверить по регламенту"></textarea>
+        <button class="run-btn" id="analyze-btn" onclick="runAnalysis()">Проверить договор</button>
+    </footer>
+
+    <div class="modal-overlay" id="anon-modal" onclick="if(event.target===this) closeAnonModal()">
+        <div class="modal">
+            <div class="modal-head">Что уйдёт в облако</div>
+            <p class="modal-note">Реальные значения остаются на этом компьютере. В облако отправляются только метки.</p>
+            <table class="anon-table">
+                <thead><tr><th>в документе</th><th></th><th>в облаке</th></tr></thead>
+                <tbody id="anon-table-body"></tbody>
+            </table>
+            <div class="modal-foot">
+                <button class="tb-btn" onclick="closeAnonModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/mock-api.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/files.js"></script>
+    <script src="js/document.js"></script>
+    <script src="js/findings.js"></script>
+    <script src="js/resizers.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
